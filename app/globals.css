@@ -25,6 +25,12 @@
   --color-mo-brown: #7a4a26;
   --color-mo-tan: #c08a5a;
   --color-mo-cream: #f7f2ec;
+  /* Winter Formal page only: midnight blue, ice and champagne gold. */
+  --color-frost-night: #070b1f;
+  --color-frost-deep: #101838;
+  --color-frost-ice: #cddcff;
+  --color-frost-gold: #d9b86c;
+  --color-frost-cream: #f7f2e7;
   /* Halloween page only. */
   --color-night: #120b1a;
   --color-night-2: #1f1430;
@@ -174,6 +180,16 @@ html.has-ball-cursor [contenteditable="true"] {
   }
   to {
     translate: 120vw 1rem;
+  }
+}
+
+/* Winter Formal: snow falls through the header. */
+@keyframes snow-fall {
+  from {
+    translate: 0 -2cqh;
+  }
+  to {
+    translate: var(--drift, 0px) 102cqh;
   }
 }
 

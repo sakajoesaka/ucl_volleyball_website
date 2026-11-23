@@ -3,9 +3,14 @@ import { connection } from "next/server";
 import { ArrowRight, CalendarDays, MapPin } from "lucide-react";
 import type { ClubEvent } from "@/content/events";
 import { movember } from "@/content/movember";
+import { winterFormal } from "@/content/winterFormal";
 import { site } from "@/content/site";
 import { formatEventDate, getPastEvents, getUpcomingEvents } from "@/lib/events";
-import { pixelFontLazy as pixelFont, spookyFontLazy as spookyFont } from "@/lib/fonts/lazy";
+import {
+  formalFontLazy as formalFont,
+  pixelFontLazy as pixelFont,
+  spookyFontLazy as spookyFont,
+} from "@/lib/fonts/lazy";
 import { pageMetadata } from "@/lib/metadata";
 import { BrandIcon } from "@/components/BrandIcon";
 import { Photo } from "@/components/Photo";
@@ -29,6 +34,7 @@ export default function EventsPage() {
         intro="Tournaments, socials and trips. Here's what's coming up."
       />
       <Container className="py-12 md:py-20">
+        {winterFormal.showOnEventsPage && <WinterFormalBanner />}
         {movember.showOnEventsPage && <MovemberBanner />}
         <Suspense fallback={<EventsSkeleton />}>
           <EventList />
@@ -124,6 +130,39 @@ function HalloweenCard({ event }: { event: ClubEvent }) {
         </div>
       )}
     </article>
+  );
+}
+
+// Points to the Winter Formal page, in that page's midnight blue and gold.
+function WinterFormalBanner() {
+  return (
+    <section
+      aria-labelledby="winter-formal-banner"
+      className="relative isolate mb-10 grid items-center gap-6 overflow-hidden rounded-[var(--radius-card)] bg-frost-night p-6 text-white sm:grid-cols-[1fr_auto] sm:gap-8 md:mb-14 md:p-10"
+    >
+      <div
+        aria-hidden="true"
+        className="absolute -top-24 -left-16 -z-10 size-80 rounded-full bg-[#2b3f8f]/50 blur-3xl"
+      />
+      <div>
+        <p className="text-xs font-semibold tracking-[0.35em] text-frost-gold uppercase">
+          UCL Volleyball Society presents
+        </p>
+        <h2 id="winter-formal-banner" className={`${formalFont.className} mt-2 text-4xl italic md:text-5xl`}>
+          Winter Formal
+        </h2>
+        <p className="mt-2 text-white/80">
+          A two-course dinner and all-you-can-drink. {winterFormal.ticketStatus}.
+        </p>
+      </div>
+      <TransitionLink
+        href="/events/winter-formal"
+        className="inline-flex min-h-12 items-center justify-center gap-2 self-start rounded-full bg-gradient-to-b from-[#f1dca4] to-frost-gold px-6 py-3 font-semibold text-frost-night transition-transform hover:-translate-y-0.5 sm:self-center"
+      >
+        See the Details
+        <ArrowRight className="size-4" aria-hidden="true" />
+      </TransitionLink>
+    </section>
   );
 }
 

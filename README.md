@@ -18,6 +18,7 @@ Built with Next.js, hosted on Vercel.
 | FAQs                                               | `content/faqs.ts`                      |
 | Movember page (fundraising total, goal, links)     | `content/movember.ts`                  |
 | Halloween page (photos)                            | `content/halloween.ts`                 |
+| Winter Formal page (date, venue, price, tickets)   | `content/winterFormal.ts`              |
 
 **Placeholders:** any text in `[square brackets]` shows on the site as a dashed "placeholder" tag, e.g. `"Gruia [Surname]"`. Replace it with the real details and delete the brackets, e.g. `"Gruia Popescu"`.
 
