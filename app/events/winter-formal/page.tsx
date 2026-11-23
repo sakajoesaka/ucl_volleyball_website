@@ -11,7 +11,7 @@ import { Container } from "@/components/ui";
 export const metadata = pageMetadata({
   title: "Winter Formal",
   description:
-    "The UCL Volleyball Winter Formal: a two-course dinner and all-you-can-drink, with every penny of profit going back into the club.",
+    "The UCL Volleyball Winter Formal, Friday 4 December at the Crypt on the Green: black tie, a two-course dinner and unlimited drinks. Tickets £75, plus ones welcome.",
   path: "/events/winter-formal",
 });
 
@@ -62,7 +62,15 @@ export default function WinterFormalPage() {
               ))}
             </dl>
 
-            <p className="mt-12 inline-flex items-center gap-3 rounded-full border border-frost-gold/40 bg-white/5 px-5 py-2 text-sm font-semibold backdrop-blur-sm">
+            <p className="mt-10 text-sm font-semibold tracking-[0.2em] text-frost-ice/80 uppercase">
+              {winterFormal.dressCode}
+              <span aria-hidden="true" className="mx-3 text-frost-gold">
+                ◆
+              </span>
+              {winterFormal.plusOnes}
+            </p>
+
+            <p className="mt-8 inline-flex items-center gap-3 rounded-full border border-frost-gold/40 bg-white/5 px-5 py-2 text-sm font-semibold backdrop-blur-sm">
               <span className="relative flex size-2.5">
                 <span className="absolute inset-0 rounded-full bg-frost-gold opacity-75 motion-safe:animate-ping" />
                 <span className="relative size-2.5 rounded-full bg-frost-gold" />
@@ -139,6 +147,18 @@ export default function WinterFormalPage() {
             <div className="mt-10">
               <GoldLink href={site.whatsappUrl}>Join our WhatsApp</GoldLink>
             </div>
+            <p className="mt-8 text-sm text-white/60">
+              {winterFormal.accessibility}{" "}
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(winterFormal.address)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-frost-ice underline underline-offset-4 hover:text-white"
+              >
+                {winterFormal.address}
+                <span className="sr-only"> (opens Google Maps in a new tab)</span>
+              </a>
+            </p>
           </div>
           <Ticket />
         </Container>
@@ -163,7 +183,7 @@ function Ticket() {
               ["Date", winterFormal.date],
               ["Venue", winterFormal.venue],
               ["Price", winterFormal.price],
-              ["Release", "General"],
+              ["Dress", "Black tie"],
             ].map(([label, value]) => (
               <div key={label}>
                 <dt className="text-[0.65rem] font-semibold tracking-[0.25em] text-frost-night/50 uppercase">{label}</dt>

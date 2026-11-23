@@ -6,22 +6,29 @@ export const winterFormal = {
   // Show the Winter Formal banner at the top of the Upcoming Events page. Set to false once it's over.
   showOnEventsPage: true,
 
-  // TODO: fill in the details.
-  date: "[Date]",
-  time: "[Time]",
-  venue: "[Venue]",
-  price: "[Price]",
+  date: "Friday 4 December",
+  time: "7–10pm",
+  venue: "Crypt on the Green, Clerkenwell",
+  // The full address, used for the map link.
+  address: "Crypt on the Green, St James Church Clerkenwell, Clerkenwell Close, London EC1R 0EA",
+  price: "£75",
+  dressCode: "Strictly black tie",
+  plusOnes: "Plus ones are welcome",
+  accessibility: "Please note: the venue is not wheelchair accessible.",
 
   // The line in the glowing badge at the top of the page.
   ticketStatus: "General tickets out now",
   // The ticket page. Leave empty ("") to send people to the WhatsApp group instead,
   // where the code and link are shared.
-  ticketUrl: "",
+  ticketUrl: "https://studentsunionucl.org/whats-on/events-activities/ucl-volleyball-winter-formal",
 
   // What's included, shown as a menu.
   evening: [
     { title: "A Two-Course Dinner", text: "A delectable two-course meal." },
-    { title: "All You Can Drink", text: "All-you-can-drink alcohol, included in your ticket." },
+    {
+      title: "All You Can Drink",
+      text: "Unlimited prosecco, wine, beer and soft drinks, while stocks last.",
+    },
     { title: "For the Club", text: "All the profits go back into the society." },
   ],
 
@@ -32,6 +39,9 @@ export const winterFormal = {
       title: "Watch for the drop",
       text: "A code and link unlock the ticket page. The social chat got first access at 6pm, then the general chat at 10pm.",
     },
-    { title: "Be quick", text: "Tickets go fast. General tickets are out now, so grab yours while they last." },
+    {
+      title: "Buy on the SU website",
+      text: "Tickets are £75 on the UCL SU website (log in with your UCL account). Numbers are very limited, so grab yours while they last. Plus ones are welcome.",
+    },
   ],
 };

@@ -52,6 +52,15 @@ export const events: ClubEvent[] = [
       label: "Lobsters and Mobsters",
     },
   },
+  {
+    date: "2026-12-04",
+    time: "7–10pm",
+    title: "Winter Formal",
+    location: "Crypt on the Green, Clerkenwell",
+    description: "Black tie, a two-course dinner and unlimited drinks. Tickets £75, plus ones welcome.",
+    featured: true,
+    page: "/events/winter-formal",
+  },
 
   // ---- EXAMPLE EVENTS: delete these two and add real ones. ----
   {
