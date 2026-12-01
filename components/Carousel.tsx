@@ -103,18 +103,20 @@ export function Carousel({
             <span
               // A new key restarts the fill animation each time this bar becomes current.
               key={i === index ? `active-${index}` : i}
-              className={`block h-full rounded-full ${light ? "bg-white" : "bg-brand"}`}
+              // Filled by scaling (not by changing the width), so the browser doesn't redo the
+              // page layout on every frame.
+              className={`block h-full origin-left rounded-full ${light ? "bg-white" : "bg-brand"}`}
               style={
                 i < index
-                  ? { width: "100%" }
+                  ? undefined
                   : i > index
-                    ? { width: 0 }
+                    ? { scale: "0 1" }
                     : autoPlaying
                       ? {
                           animation: `bar-fill ${autoPlayMs}ms linear forwards`,
                           animationPlayState: paused ? "paused" : "running",
                         }
-                      : { width: "100%" }
+                      : undefined
               }
               // The slideshow moves on when the current bar finishes filling.
               onAnimationEnd={() => goTo(index + 1)}

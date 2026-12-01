@@ -1,82 +1,55 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
-import { FINE_POINTER, useMediaQuery } from "@/lib/use-media-query";
-import { PixelArt, moustache, pumpkin, type Sprite } from "@/components/PixelArt";
+import { useEffect } from "react";
+import { moustache, pumpkin, type Sprite } from "@/components/PixelArt";
 
-const INTERACTIVE =
-  "a, button, summary, select, label, [role='button'], input[type='submit'], input[type='checkbox'], input[type='radio']";
-// Over these the normal text cursor shows instead, so typing and selecting stay precise.
-const TEXT_FIELD =
-  "textarea, [contenteditable='true'], input:not([type='submit'], [type='button'], [type='checkbox'], [type='radio'])";
-
-// Themed pages where the cursor is a pixel picture instead of a volleyball, with its size in pixels.
-const PAGE_CURSORS: Record<string, { sprite: Sprite; width: number; height: number }> = {
-  "/events/movember": { sprite: moustache(), width: 36, height: 13 },
-  "/events/halloween": { sprite: pumpkin, width: 26, height: 24 },
+// The volleyball cursor itself is plain CSS (see "Volleyball cursor" in app/globals.css), so the
+// computer draws it and it never lags behind the mouse. This only swaps in a pixel picture on
+// the themed event pages, with its width in pixels (normal and over links and buttons).
+const PAGE_CURSORS: Record<string, { sprite: Sprite; width: number; hoverWidth: number }> = {
+  "/events/movember": { sprite: moustache(), width: 26, hoverWidth: 32 },
+  "/events/halloween": { sprite: pumpkin, width: 24, hoverWidth: 32 },
 };
 
-// Replaces the mouse pointer with a small volleyball. Touch devices never see it.
 export function VolleyballCursor() {
-  const hasMouse = useMediaQuery(FINE_POINTER);
-  return hasMouse ? <BallCursor /> : null;
-}
-
-function BallCursor() {
-  const ref = useRef<HTMLDivElement>(null);
   const themed = PAGE_CURSORS[usePathname()];
 
-  // Set directly (not through className or style) so the classes and position the pointer
-  // handlers set are kept.
   useEffect(() => {
-    const cursor = ref.current;
-    if (!cursor) return;
-    cursor.classList.toggle("is-sprite", !!themed);
-    cursor.style.setProperty("--sprite-w", themed ? `${themed.width}px` : "");
-    cursor.style.setProperty("--sprite-h", themed ? `${themed.height}px` : "");
+    if (!themed) return;
+    const style = document.documentElement.style;
+    style.setProperty("--cursor", spriteCursor(themed.sprite, themed.width));
+    style.setProperty("--cursor-hover", spriteCursor(themed.sprite, themed.hoverWidth));
+    return () => {
+      style.removeProperty("--cursor");
+      style.removeProperty("--cursor-hover");
+    };
   }, [themed]);
 
-  useEffect(() => {
-    const ball = ref.current;
-    if (!ball) return;
-    const root = document.documentElement;
-    root.classList.add("has-ball-cursor");
+  return null;
+}
 
-    // The ball is centred on the pointer, so the click lands in the middle of it.
-    const onMove = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
-      ball.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
-      const target = e.target instanceof Element ? e.target : null;
-      ball.classList.toggle("is-visible", !target?.closest(TEXT_FIELD));
-      ball.classList.toggle("is-hover", !!target?.closest(INTERACTIVE));
-    };
-    const onDown = () => ball.classList.add("is-down");
-    const onUp = () => ball.classList.remove("is-down");
-    const onLeave = () => ball.classList.remove("is-visible");
-
-    window.addEventListener("pointermove", onMove, { passive: true });
-    window.addEventListener("pointerdown", onDown);
-    window.addEventListener("pointerup", onUp);
-    root.addEventListener("pointerleave", onLeave);
-
-    return () => {
-      root.classList.remove("has-ball-cursor");
-      window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("pointerdown", onDown);
-      window.removeEventListener("pointerup", onUp);
-      root.removeEventListener("pointerleave", onLeave);
-    };
-  }, []);
-
-  return (
-    <div ref={ref} className="ball-cursor" aria-hidden="true">
-      {themed ? (
-        <PixelArt sprite={themed.sprite} />
-      ) : (
-        // eslint-disable-next-line @next/next/no-img-element -- tiny static SVG, no optimisation needed
-        <img src="/volleyball.svg" alt="" width={22} height={22} />
-      )}
-    </div>
+// Draws a sprite as a small SVG cursor image, outlined in white so it shows on any colour.
+// Cursors are kept to 32px or less, the largest size browsers reliably allow.
+function spriteCursor(sprite: Sprite, width: number) {
+  const cols = sprite.rows[0].length;
+  const rows = sprite.rows.length;
+  const pad = 1;
+  const w = cols + pad * 2;
+  const h = rows + pad * 2;
+  const outline: string[] = [];
+  const fill: string[] = [];
+  sprite.rows.forEach((row, y) =>
+    [...row].forEach((ch, x) => {
+      if (ch === ".") return;
+      outline.push(`<rect x="${x + pad - 0.6}" y="${y + pad - 0.6}" width="2.2" height="2.2"/>`);
+      fill.push(`<rect x="${x + pad}" y="${y + pad}" width="1.02" height="1.02" fill="${sprite.palette[ch]}"/>`);
+    }),
   );
+  const px = Math.min(width, 32);
+  const py = Math.min(32, Math.round((px * h) / w));
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${px}" height="${py}" shape-rendering="crispEdges">` +
+    `<g fill="#fff">${outline.join("")}</g>${fill.join("")}</svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}") ${Math.round(px / 2)} ${Math.round(py / 2)}`;
 }

@@ -16,4 +16,3 @@ export function useMediaQuery(query: string): boolean {
 }
 
 export const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
-export const FINE_POINTER = "(hover: hover) and (pointer: fine)";

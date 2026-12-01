@@ -82,16 +82,34 @@ body {
   outline-offset: 3px;
 }
 
-/* Volleyball cursor: only switched on by VolleyballCursor on mouse devices. */
-html.has-ball-cursor,
-html.has-ball-cursor * {
-  cursor: none !important;
+/* Volleyball cursor. It's a real cursor image, drawn by the computer itself, so it never lags
+   behind the mouse. Over links and buttons it swaps to a bigger ball. Themed event pages swap
+   in their own pictures by changing these variables (see VolleyballCursor). Phones and tablets
+   have no cursor, so they never see it. */
+html {
+  --cursor: url("/cursors/ball.svg") 11 11;
+  --cursor-hover: url("/cursors/ball-hover.svg") 16 16;
 }
 
-html.has-ball-cursor input:not([type="submit"], [type="button"], [type="checkbox"], [type="radio"]),
-html.has-ball-cursor textarea,
-html.has-ball-cursor [contenteditable="true"] {
+html,
+html * {
+  cursor: var(--cursor), auto !important;
+}
+
+html :is(a, button, summary, select, label, [role="button"], input[type="submit"], input[type="checkbox"], input[type="radio"]),
+html :is(a, button, summary, select, label, [role="button"]) * {
+  cursor: var(--cursor-hover), pointer !important;
+}
+
+/* The normal text cursor in text boxes, so typing and selecting stay precise. */
+html input:not([type="submit"], [type="button"], [type="checkbox"], [type="radio"]),
+html textarea,
+html [contenteditable="true"] {
   cursor: text !important;
+}
+
+html :is(button:disabled, [aria-disabled="true"]) {
+  cursor: var(--cursor), not-allowed !important;
 }
 
 @keyframes fade-in {
@@ -115,10 +133,10 @@ html.has-ball-cursor [contenteditable="true"] {
 
 @keyframes bar-fill {
   from {
-    width: 0;
+    scale: 0 1;
   }
   to {
-    width: 100%;
+    scale: 1 1;
   }
 }
 
@@ -155,15 +173,6 @@ html.has-ball-cursor [contenteditable="true"] {
   }
 }
 
-@keyframes mo-wiggle {
-  25% {
-    rotate: -12deg;
-  }
-  75% {
-    rotate: 12deg;
-  }
-}
-
 /* Halloween: bats flap and fly across, pumpkins flicker. */
 @keyframes bat-flap {
   50% {
@@ -186,10 +195,10 @@ html.has-ball-cursor [contenteditable="true"] {
 /* Winter Formal: snow falls through the header. */
 @keyframes snow-fall {
   from {
-    translate: 0 -2cqh;
+    translate: 0 calc(-100% - 0.5rem);
   }
   to {
-    translate: var(--drift, 0px) 102cqh;
+    translate: var(--drift, 0px) 0.5rem;
   }
 }
 
@@ -207,75 +216,4 @@ html.has-ball-cursor [contenteditable="true"] {
     -6px 0 0 0 var(--color-mo-black),
     6px 0 0 0 var(--color-mo-black),
     12px 12px 0 0 var(--color-mo-brown);
-}
-
-@keyframes ball-spin {
-  to {
-    rotate: 360deg;
-  }
-}
-
-.ball-cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 200;
-  width: 22px;
-  height: 22px;
-  margin: -11px 0 0 -11px;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 150ms;
-  will-change: transform;
-}
-
-.ball-cursor.is-visible {
-  opacity: 1;
-}
-
-.ball-cursor img {
-  width: 100%;
-  height: 100%;
-  transition: scale 180ms var(--ease-snap);
-}
-
-.ball-cursor.is-hover img {
-  scale: 1.35;
-  animation: ball-spin 0.9s linear infinite;
-}
-
-/* On themed event pages the cursor is a pixel picture (see VolleyballCursor), outlined in
-   white so it shows on any colour. */
-.ball-cursor.is-sprite {
-  width: var(--sprite-w);
-  height: var(--sprite-h);
-  margin: calc(var(--sprite-h) / -2) 0 0 calc(var(--sprite-w) / -2);
-}
-
-.ball-cursor.is-sprite svg {
-  width: 100%;
-  height: 100%;
-  filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff)
-    drop-shadow(0 -1px 0 #fff);
-  transition: scale 180ms var(--ease-snap);
-}
-
-.ball-cursor.is-sprite.is-hover svg {
-  scale: 1.3;
-  animation: mo-wiggle 0.5s steps(2) infinite;
-}
-
-.ball-cursor.is-sprite.is-down svg {
-  scale: 0.85;
-}
-
-.ball-cursor.is-down img {
-  scale: 0.85;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ball-cursor.is-hover img,
-  .ball-cursor.is-sprite.is-hover svg {
-    animation: none;
-  }
 }

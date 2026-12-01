@@ -6,7 +6,6 @@ import { Photo } from "@/components/Photo";
 import { BrandIcon } from "@/components/BrandIcon";
 import { Carousel } from "@/components/Carousel";
 import { CountUp } from "@/components/CountUp";
-import { FeedbackForm } from "@/components/FeedbackForm";
 import { GamesThisWeek, GamesThisWeekSkeleton } from "@/components/GamesThisWeek";
 import { ZoomOnScroll } from "@/components/ZoomOnScroll";
 import { ButtonLink, Container, Heading } from "@/components/ui";
@@ -139,7 +138,7 @@ export default function HomePage() {
         <GamesThisWeek />
       </Suspense>
 
-      {/* Life at the club: full-width slideshow (same background as the feedback section below) */}
+      {/* Life at the club: full-width slideshow */}
       <section className="py-16 md:py-24">
         <Container>
           <Heading className="text-brand">Life at the Club</Heading>
@@ -159,28 +158,6 @@ export default function HomePage() {
             />
           ))}
         />
-      </section>
-
-      {/* Feedback */}
-      <section className="pb-16 md:pb-24">
-        <Container>
-          <div className="relative isolate grid gap-10 overflow-hidden rounded-[var(--radius-card)] bg-brand px-6 py-12 text-white sm:px-10 md:px-14 md:py-16 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-            {/* eslint-disable-next-line @next/next/no-img-element -- decorative static SVG */}
-            <img
-              src="/volleyball.svg"
-              alt=""
-              aria-hidden="true"
-              className="absolute -bottom-24 -left-20 -z-10 size-80 opacity-20 md:size-[28rem]"
-            />
-            <div>
-              <Heading>Send Us Feedback</Heading>
-              <p className="mt-5 text-lg text-white/85">
-                Ideas, questions or something we could do better? Let the committee know.
-              </p>
-            </div>
-            <FeedbackForm />
-          </div>
-        </Container>
       </section>
     </>
   );

@@ -14,13 +14,9 @@ export const site = {
   whatsappUrl: "https://chat.whatsapp.com/BvK2Fzg9NbyHshjcBSyLcs",
   joinUrl: "https://studentsunionucl.org/clubs-societies/volleyball-club",
 
-  // TODO: replace with the committee's real email address.
-  // The feedback form on the home page sends messages here.
-  contactEmail: "committee@example.com",
-
   // The main (non-team) membership, used across the site and the FAQs.
   membershipName: "Social Membership",
-  membershipPrice: "£80",
+  membershipPrice: "£65",
   memberCount: "280+",
   foundedYear: 1996,
   copyright: "© 2026 UCL Volleyball Society",

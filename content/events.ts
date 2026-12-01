@@ -61,25 +61,4 @@ export const events: ClubEvent[] = [
     featured: true,
     page: "/events/winter-formal",
   },
-
-  // ---- EXAMPLE EVENTS: delete these two and add real ones. ----
-  {
-    date: "2026-12-05",
-    time: "10am–5pm",
-    title: "Winter Mixed Tournament",
-    location: "Somers Town Leisure Centre",
-    description:
-      "Our end-of-term mixed tournament. Teams are drawn on the day, so come on your own or bring friends. All levels welcome.",
-    featured: true,
-    example: true,
-  },
-  {
-    date: "2026-12-10",
-    time: "8pm",
-    title: "Christmas Pub Crawl",
-    location: "Meet outside Somers Town Leisure Centre",
-    description: "Festive jumpers strongly encouraged. Route announced in the WhatsApp group.",
-    example: true,
-  },
-  // ---- END OF EXAMPLE EVENTS ----
 ];

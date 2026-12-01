@@ -46,7 +46,6 @@ Open `content/events.ts` and copy an existing block, from `{` to `},`. Paste it 
 - If several events have `featured: true`, the soonest one goes in the "Next Big Event" box.
 - To show a poster or photo on an event's card, save it in `public/images/` and add `image: { src: "/images/your-poster.jpg", alt: "Describe the poster", label: "" },`. Without one, the card shows a purple date graphic.
 - If there are no upcoming events, the page says "No upcoming events right now — check the WhatsApp group".
-- **Delete the two example events** (marked `example: true`) before the site goes live.
 
 ## Add a committee member
 
@@ -131,11 +130,9 @@ An icon only appears when its `url` is filled in. Set it back to `""` to hide it
 
 ## Still to do
 
-- [ ] Add the real committee email in `content/site.ts` (`contactEmail`). The feedback form sends there.
-- [ ] Optional: connect the feedback form to a form service so messages send without opening the visitor's email app. See the `TODO` in `components/FeedbackForm.tsx`.
 - [ ] Confirm the Men's 1st Team results in `content/achievements.ts` (1st and 2nd at the same 2025 BUCS Beach event).
 - [ ] Update `url` in `content/site.ts` once the site has its final web address (used for link previews and Google).
-- [ ] Replace the example events and placeholder photos.
+- [ ] Replace the placeholder photos.
 - [ ] Halloween: add the time and venue in `content/events.ts`, and add the photos and a line about the night (`content/halloween.ts`).
 - [ ] Movember (`content/movember.ts`): the real total and the club's team page link (`donateUrl`).
 - [ ] Fill in the placeholders: team descriptions and captains (`content/achievements.ts`) and team memberships (`content/memberships.ts`).

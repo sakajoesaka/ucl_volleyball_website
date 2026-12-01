@@ -84,6 +84,11 @@ function GameCard({ game }: { game: Game }) {
   return (
     <article className="rounded-xl bg-brand p-3 text-white">
       {/* Our team is the headline; the opponent goes underneath. */}
+      {game.side && (
+        <p className="mb-1.5 inline-block rounded-full bg-white/15 px-2 py-0.5 text-[0.65rem] font-semibold tracking-wider uppercase">
+          {game.side}
+        </p>
+      )}
       <h3 className="heading text-lg leading-tight">{game.team}</h3>
       <p className="mt-1 text-sm font-semibold text-lilac-200">vs {game.opponent}</p>
       <p className="mt-2 flex items-start gap-1.5 text-xs text-white/80">

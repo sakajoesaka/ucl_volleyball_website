@@ -11,7 +11,6 @@ import { Carousel } from "@/components/Carousel";
 import { PixelArt, bat, ghost, moon, pumpkin } from "@/components/PixelArt";
 import { PixelButton } from "@/components/PixelButton";
 import { Photo } from "@/components/Photo";
-import { WithPlaceholders } from "@/components/Placeholder";
 import { TransitionLink } from "@/components/transition/TransitionLink";
 import { Container, Heading } from "@/components/ui";
 
@@ -55,9 +54,6 @@ export default function HalloweenPage() {
             Halloween Social
           </h1>
           <p className="mt-6 max-w-xl text-lg text-bone/90 md:text-xl">{halloween.intro}</p>
-          <p className="mt-4 max-w-xl text-bone/75">
-            <WithPlaceholders text={halloween.recap} tone="light" />
-          </p>
         </Container>
         <Pumpkins />
       </section>

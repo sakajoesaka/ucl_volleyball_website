@@ -248,6 +248,8 @@ function Aurora() {
 
 // Snowflakes drifting down. Positions come from a fixed formula (not random), so they're the
 // same every time. With "reduce motion" on, they stay still, scattered across the header.
+// Each flake sits at the bottom of an invisible column as tall as the header, and the column is
+// what moves (by a percentage of its own height), so the graphics card can animate it alone.
 function Snow() {
   const pick = (i: number, n: number) => {
     const x = Math.sin(i * 12.9898 + n * 78.233) * 43758.5453;
@@ -256,25 +258,32 @@ function Snow() {
   const flakes = Array.from({ length: 70 }, (_, i) => {
     const size = 2 + pick(i, 1) * 4;
     return {
-      left: `${(pick(i, 2) * 100).toFixed(2)}%`,
-      translate: `0 ${(pick(i, 3) * 100).toFixed(2)}cqh`,
-      width: size,
-      height: size,
+      size,
       opacity: 0.3 + pick(i, 4) * 0.6,
-      filter: size > 4.5 ? "blur(1px)" : undefined,
-      animationDelay: `${(-pick(i, 5) * 20).toFixed(2)}s`,
-      "--dur": `${(10 + pick(i, 6) * 14).toFixed(2)}s`,
-      "--drift": `${((pick(i, 7) - 0.5) * 120).toFixed(0)}px`,
-    } as CSSProperties;
+      blur: size > 4.5,
+      column: {
+        left: `${(pick(i, 2) * 100).toFixed(2)}%`,
+        width: size,
+        translate: `0 ${(-(1 - pick(i, 3)) * 100).toFixed(2)}%`,
+        animationDelay: `${(-pick(i, 5) * 20).toFixed(2)}s`,
+        "--dur": `${(10 + pick(i, 6) * 14).toFixed(2)}s`,
+        "--drift": `${((pick(i, 7) - 0.5) * 120).toFixed(0)}px`,
+      } as CSSProperties,
+    };
   });
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden [container-type:size]">
-      {flakes.map((style, i) => (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+      {flakes.map((flake, i) => (
         <span
           key={i}
-          className="absolute top-0 rounded-full bg-white motion-safe:animate-[snow-fall_var(--dur)_linear_infinite]"
-          style={style}
-        />
+          className="absolute inset-y-0 flex items-end motion-safe:animate-[snow-fall_var(--dur)_linear_infinite]"
+          style={flake.column}
+        >
+          <span
+            className={`block rounded-full bg-white ${flake.blur ? "blur-[1px]" : ""}`}
+            style={{ width: flake.size, height: flake.size, opacity: flake.opacity }}
+          />
+        </span>
       ))}
     </div>
   );
